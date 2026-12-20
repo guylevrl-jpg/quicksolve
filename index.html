@@ -1,47 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QuickSolve - Free Private Image Compressor & File Tools</title>
-  <meta name="description" content="Compress images to exact KB limits directly in your browser. Zero uploads, no sign-up, 100% private and free. Compress to 20KB, 50KB, 100KB, 200KB.">
-  <link rel="canonical" href="https://guylavi-jpg.github.io/quicksolve/">
-  <link rel="stylesheet" href="assets/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickSolve - Compress Image to Exact KB | Free Online Image Compressor</title>
+<meta name="description" content="Compress any image to an exact size - 20KB, 50KB, 100KB, 200KB. Free, fast, private, and works directly in your browser. No upload required.">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header><h1>QuickSolve</h1><p>Compress images to an exact KB size in 1 second. Your files never leave your device.</p></header>
-  <main class="container">
-    <section class="card">
-      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose image to compress">
-        <p id="fileLabel">Tap or drag an image here (JPG, PNG, WebP)</p>
-        <small>100% local processing in your browser — no upload required</small>
-        <input type="file" id="fileInput" accept="image/*" hidden>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">QuickSolve</a>
+    <nav><a href="#tools">Tools</a><a href="#how">How It Works</a></nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Compress Image to Exact KB</h1>
+    <p class="subtitle">Free, fast, and private. Your photos never leave your device. Set your target size and download a perfectly sized image for any portal, form, or exam.</p>
+  </section>
+
+  <section class="tool-card">
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload image">
+      <div class="drop-icon">📁</div>
+      <p><strong>Tap or drag an image here</strong></p>
+      <p class="muted">JPG, PNG, WebP up to 20MB</p>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+    </div>
+    <p id="fileLabel" class="file-label">No file selected</p>
+
+    <div class="controls">
+      <label>Target Size (KB)
+        <input type="number" id="targetKb" value="100" min="5" max="10000">
+      </label>
+      <label>Output Format
+        <select id="outputFormat">
+          <option value="image/jpeg">JPG (Best compatibility)</option>
+          <option value="image/webp">WebP (Smaller file size)</option>
+          <option value="image/png">PNG (Best quality)</option>
+        </select>
+      </label>
+    </div>
+
+    <button id="compressBtn" class="btn-primary">Compress Image Now</button>
+
+    <div id="resultBox" class="result-box">
+      <div class="result-grid">
+        <div><span>Original Size</span><strong id="origSize">-</strong></div>
+        <div><span>Compressed Size</span><strong id="newSize">-</strong></div>
+        <div><span>Saved</span><strong id="savedPct">-</strong></div>
       </div>
-      <div class="controls">
-        <div><label for="targetKb">Target Size (KB)</label><input type="number" id="targetKb" value="100" min="5" max="10000"></div>
-        <div><label for="outputFormat">Output Format</label><select id="outputFormat"><option value="image/jpeg">JPG (Best compatibility)</option><option value="image/webp">WebP (Smallest size)</option></select></div>
-      </div>
-      <button class="btn btn-primary" id="compressBtn">Compress Image Now</button>
-      <div class="result" id="resultBox">
-        <div class="stats"><div class="stat-box"><span>Original</span><strong id="origSize">-</strong></div><div class="stat-box"><span>Compressed</span><strong id="newSize">-</strong></div><div class="stat-box"><span>Saved</span><strong id="savedPct">-</strong></div></div>
-        <p id="warningMsg" style="font-size:0.9rem;margin:8px 0;"></p>
-        <img id="previewImg" class="preview" alt="Compressed preview">
-        <a id="downloadBtn" class="btn btn-success" download>Download Compressed Image</a>
-      </div>
-    </section>
-    <section class="card"><h2>How It Works</h2><p style="color:#4b5563;font-size:0.95rem;">Pick a photo, choose target KB, click compress. QuickSolve uses HTML5 Canvas in your browser to reduce quality and dimensions until e reach your target. No server, no upload, no storage.</p></section>
-    <section class="card">
-      <h2>Popular Exact-Size Tools</h2>
-      <p style="color:#6b7280;font-size:0.9rem;margin:6px 0 14px;">Dedicated pages built for common portal upload limits:</p>
-      <div class="links-grid">
-        <a class="tool-link" href="compress-image-to-20kb/">Compress Image to 20KB<small>For small ID & exam forms</small></a>
-        <a class="tool-link" href="compress-image-to-50kb/">Compress Image to 50KB<small>Ideal for forms, IDs & passport uploads</small></a>
-        <a class="tool-link" href="compress-image-to-100kb/">Compress Image to 100KB<small>For job portals & CVs</small></a>
-        <a class="tool-link" href="compress-image-to-200kb/">Compress Image to 200KB<small>For visa & university portals</small></a>
-      </div>
-    </section>
-  </main>
-  <footer>QuickSolve © 2026 — Fast, private, browser-based tools. <a href="privacy.html">Privacy Policy</a></footer>
-  <script src="assets/compressor.js"></script>
+      <img id="previewImg" alt="Compressed preview">
+      <p id="warningMsg" class="warning-text"></p>
+      <a id="downloadBtn" class="btn-download" href="#" download>Download Compressed Image</a>
+    </div>
+  </section>
+
+  <section class="card" id="how">
+    <h2>How It Works</h2>
+    <p>Pick a photo, choose your target size in KB, and click Compress. QuickSolve uses HTML5 Canvas in your browser to reduce quality and dimensions until it reaches your target. No server, no upload, and no storage.</p>
+    <ol>
+      <li><strong>Select a photo:</strong> Choose a JPG, PNG, or WebP image from your device.</li>
+      <li><strong>Set your target:</strong> Enter the exact size you need, for example 100KB.</li>
+      <li><strong>Compress and download:</strong> Download your resized image instantly.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="tools">
+    <h2>Popular Exact-Size Tools</h2>
+    <p>Dedicated pages built for common portal upload limits:</p>
+    <div class="tool-list">
+      <a href="index.html" class="tool-item"><strong>Compress Image to 20KB</strong><span>For small ID and exam forms</span></a>
+      <a href="index.html" class="tool-item"><strong>Compress Image to 50KB</strong><span>Ideal for forms, ID, and passport uploads</span></a>
+      <a href="index.html" class="tool-item"><strong>Compress Image to 100KB</strong><span>The most common portal requirement</span></a>
+      <a href="index.html" class="tool-item"><strong>Compress Image to 200KB</strong><span>For higher quality uploads</span></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Why QuickSolve?</h2>
+    <ul>
+      <li><strong>100% Private:</strong> Your images are processed locally in your browser. Nothing is uploaded to a server.</li>
+      <li><strong>Exact Size:</strong> Set any target from 5KB to 10,000KB and get as close as possible.</li>
+      <li><strong>Free Forever:</strong> No sign-up, no watermark, no limits.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 QuickSolve. All rights reserved. | <a href="#">Privacy Policy</a></p>
+</footer>
+
+<script src="assets/compressor.js"></script>
 </body>
 </html>
