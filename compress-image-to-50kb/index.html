@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compress Image to 50KB Free Online (No Upload) | QuickSolve</title>
+  <meta name="description" content="Reduce any JPG, PNG, or WebP photo to 50KB or less instantly in your browser. No sign-up, no server uploads, 100% private.">
+  <link rel="canonical" href="https://guylavi-jpg.github.io/quicksolve/compress-image-to-50kb/">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header><h1>Compress Image to 50KB</h1><p>Shrink photos for job portals, visas, and application forms. Your file never leaves your device.</p></header>
+  <main class="container">
+    <section class="card">
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose photo to compress to 50KB">
+        <p id="fileLabel">Tap or drag your photo here (JPG, PNG, WebP)</p>
+        <small>Target is preset to 50KB — runs privately on your device</small>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+      <div class="controls">
+        <div><label for="targetKb">Target Size (KB)</label><input type="number" id="targetKb" value="50" min="5" max="10000"></div>
+        <div><label for="outputFormat">Output Format</label><select id="outputFormat"><option value="image/jpeg">JPG (Best for portals)</option><option value="image/webp">WebP (Smallest size)</option></select></div>
+      </div>
+      <button class="btn btn-primary" id="compressBtn">Compress to 50KB Now</button>
+      <div class="result" id="resultBox">
+        <div class="stats"><div class="stat-box"><span>Original</span><strong id="origSize">-</strong></div><div class="stat-box"><span>Compressed</span><strong id="newSize">-</strong></div><div class="stat-box"><span>Saved</span><strong id="savedPct">-</strong></div></div>
+        <p id="warningMsg" style="font-size:0.9rem;margin:8px 0;"></p>
+        <img id="previewImg" class="preview" alt="Compressed image preview">
+        <a id="downloadBtn" class="btn btn-success" download>Download 50KB Image</a>
+      </div>
+    </section>
+    <section class="card faq">
+      <h2>How to Compress an Image to 50KB Safely</h2>
+      <h3>Are my photos uploaded to a server?</h3><p>No. QuickSolve processes your image locally inside your browser using HTML5 Canvas. Your ID, passport, or CV photo never touches an external server.</p>
+      <h3>Which format should I pick for online portals?</h3><p>Choose JPG for maximum compatibility with government, university, and job application forms.</p>
+      <h3>What if it cannot reach 50KB?</h3><p>We go tell you the true size. Try WebP or a smaller original photo.</p>
+      <p style="margin-top:14px;"><a href="../" style="color:#0b5cff;font-weight:600;text-decoration:none;">← Back to QuickSolve Home</a></p>
+    </section>
+  </main>
+  <footer>QuickSolve © 2026 — Fast, private, browser-based tools.</footer>
+  <script src="../assets/compressor.js"></script>
+</body>
+</html>
