@@ -23,9 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function handleFile(file) {
     if (!file) return;
     if (file.type === "image/heic" || file.name.toLowerCase().endsWith(".heic") || file.name.toLowerCase().endsWith(".heif")) {
-      alert("iPhone HEIC photo no dey supported yet. Please convert am to JPG first and try again."); return;
+      alert("HEIC photos are not supported yet. Please convert the photo to JPG first and try again."); return;
     }
-    if (file.size > 20 * 1024 * 1024) { alert("File too big (over 20MB). Pick a smaller photo."); return; }
+    if (file.size > 20 * 1024 * 1024) { alert("File is too large (over 20MB). Please choose a smaller photo."); return; }
     if (!file.type.startsWith("image/")) { alert("Please select a valid image file (JPG, PNG, or WebP)."); return; }
     selectedFile = file;
     fileLabel.textContent = `Selected: ${file.name} (${formatBytes(file.size)})`;
@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
   compressBtn.addEventListener("click", async () => {
     if (!selectedFile) { alert("Please choose an image first."); return; }
     const targetKb = parseFloat(targetKbInput.value);
-    if (!targetKb || targetKb < 5 || targetKb > 10000) { alert("Enter target between 5 KB and 10000 KB."); return; }
+    if (!targetKb || targetKb < 5 || targetKb > 10000) { alert("Please enter a target between 5 KB and 10000 KB."); return; }
     compressBtn.disabled = true; compressBtn.textContent = "Compressing...";
     try {
       const img = await loadImage(selectedFile);
@@ -97,13 +97,15 @@ document.addEventListener("DOMContentLoaded", () => {
       downloadBtn.download = `${baseName}-${Math.round(targetKb)}kb.${ext}`;
       if (blob.size > targetBytes) {
         resultBox.classList.add("warning");
-        if (warningEl) warningEl.innerHTML = `⚠️ We try our best, but smallest we fit get na <b>${formatBytes(blob.size)}</b>, still pass ${targetKb}KB. Try WebP format or a smaller original photo.`;
+        if (warningEl) warningEl.innerHTML = `We did our best, but the smallest size we could reach is <b>${formatBytes(blob.size)}</b>, which is still above ${targetKb}KB. Please try WebP format or a smaller original photo.`;
       } else {
         resultBox.classList.remove("warning");
-        if (warningEl) warningEl.textContent = `✅ Perfect! E dey under ${targetKb}KB - ready for upload.`;
+        if (warningEl) warningEl.textContent = `Perfect! It is under ${targetKb}KB and ready for upload.`;
       }
       resultBox.classList.add("show");
-    } catch (err) { alert("Could not compress this image. Try another JPG/PNG file."); }
+    } catch (err) { alert("Could not compress this image. Please try another JPG or PNG file."); }
     finally { compressBtn.disabled = false; compressBtn.textContent = "Compress Image Now"; }
+  });
+});
   });
 });
